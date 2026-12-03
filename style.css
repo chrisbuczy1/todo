@@ -1,0 +1,24 @@
+h1 {
+    border-style: solid;
+    border-left-style: double;
+}
+
+p {
+    margin-bottom: 10px;
+    margin-top: 2px;
+    margin-left: 2px;
+}
+
+.task {
+    background-color: red;
+    border-style: solid;
+    border-width: 1px;
+    border-color: black;
+    padding: 5px;
+}
+
+.taskBtn {
+    border-style: solid;
+    border-color: black;
+    border-radius: 10px;
+}
