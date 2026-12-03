@@ -7,18 +7,48 @@ p {
     margin-bottom: 10px;
     margin-top: 2px;
     margin-left: 2px;
+
+}
+
+.task-list {
+    border: 10px solid black;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: flex-start; */
+    /* align-items:  */
+    /* flex-wrap: wrap; */
 }
 
 .task {
-    background-color: red;
+    height: 60px;
     border-style: solid;
     border-width: 1px;
     border-color: black;
     padding: 5px;
+    /* margin-left: auto;
+    margin-right: auto; */
+    /* width: 75%; */
 }
 
 .taskBtn {
     border-style: solid;
     border-color: black;
     border-radius: 10px;
+}
+
+
+
+#addBtn {
+    background-color: hsl(111, 100%, 70%);
+}
+
+#rmvBtn {
+    background-color: hsl(0, 100%, 70%);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
