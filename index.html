@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initiall-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title>My Website</title>
 
@@ -13,18 +13,23 @@
     <body>
         <h1>To-do List</h1>
         <ul class="task-list">
-            <li class="task">
-            <p>Task 1</p>
-            <button type="radio" class="taskBtn" id="addBtn">add</button>
-            <button type="radio" class="taskBtn" id="rmvBtn">remove</button>
-            </li>
-
-            <li class="task">
-            <p>Task 2</p>
-            <button type="radio" class="taskBtn" id="addBtn">add</button>
-            <button type="radio" class="taskBtn" id="rmvBtn">remove</button>
-            </li>
+            <template class="task-template">
+                <div class="task">
+                    <li>
+                        <p>Task 1</p>
+                        <button type="radio" class="taskBtn" id="addBtn">add</button>
+                        <button type="radio" class="taskBtn" id="rmvBtn">remove</button>
+                    </li>
+                </div>
+            </template>
         </ul>
+
+        <template class="popup-template">
+            <dialoge class="popup">
+                <p>Enter task name: </p>
+                <input type="text" id="task-input" placeholder="Enter a task...">
+            </dialoge>
+        </template>
         
         
     </body>
