@@ -25,6 +25,8 @@
 // const listItems = document.querySelectorAll('li');
 // console.log(listItems);
 
+
+
 document.addEventListener("keydown", (event) => {
     if (event.key === "Enter") createTaskMenu();   
 })
@@ -38,15 +40,19 @@ function removeTask() {
 }
 
 function createTaskMenu() {
-    const menu = document.querySelector('.popup-template').content.cloneNode(true);
-    const task = document.querySelector('.task-template').content.cloneNode(true);
-    const taskList = document.querySelector('.task-list');
+    const fragment = document.querySelector('.popup-template').content.cloneNode(true);
+    const dialog = fragment.querySelector('dialog');
+    const closeBtn = dialog.querySelector('#closeBtn');
+    closeBtn.addEventListener('click', () => {
+        dialog.close();
+        dialog.remove();
+    })
 
-    taskList.append(task);
-
-    console.log(menu);
-    document.body.append(menu);
     
+    document.body.append(dialog);
+    console.log(dialog);
+    dialog.showModal();
+
 
 }
 
