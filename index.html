@@ -11,27 +11,34 @@
     </head>
 
     <body>
-        <h1>To-do List</h1>
-        <ul class="task-list">
-            <template class="task-template">
-                <div class="task">
-                    <li>
+        <div id="container">
+            <h1>Todo</h1>
+            <div id="flex-task">
+                <input type="text" placeholder="Add a new task" id="addTask"></inupt>
+                <button id="addBtn"> + </button>
+            </div>
+            
+            <ul class="task-list">
+                <template class="task-template">
+                    <li class="task" id="task-item">
+                        <button type="radio" class="taskBtn" id="rmvBtn"></button>
                         <p>Task 1</p>
-                        <button type="radio" class="taskBtn" id="addBtn">add</button>
-                        <button type="radio" class="taskBtn" id="rmvBtn">remove</button>
                     </li>
-                </div>
-            </template>
-        </ul>
+                </template>
+            </ul>
 
-        <template class="popup-template">
-            <dialog class="popup">
-                <p>Enter task name: </p>
-                <input type="text" id="task-input" placeholder="Enter a task...">
-                <button id="closeBtn">close</button>
-            </dialog>
-        </template>
+            <ul class="checked-list">
+                <template class="checked-template">
+                    <li class="checked" id="task-item">
+                        <button type="radio" class="taskBtn" id="checkedBtn"></button>
+                        <p id="checked-text">Task 1</p>
+                    </li>
+                </template>
+            </ul>
+
+        </div>
         
+    <button id="trash">Trash</button>
         
     </body>
 </html>

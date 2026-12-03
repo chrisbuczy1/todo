@@ -1,58 +1,53 @@
+// addTask event listener
+const textField = document.querySelector('#addTask');
+textField.addEventListener("keydown", (event) => {
+    if (event.key == "Enter") {
+        addTask(textField.value);
+        textField.value = "";
+    }
+});
 
-// // getElementById();
-// const addBtn = document.getElementById('addBtn');
+const addBtn = document.querySelector('#addBtn');
+addBtn.addEventListener("click", () => {
+    addTask(textField.value);
+});
 
-// console.log(addBtn);
+const trash = document.querySelector('#trash');
+trash.addEventListener("click", () => {
+    const checked = document.querySelectorAll('.checked');
+    for (let i = 0; i < checked.length; i++) {
+        checked[i].remove();
+    }
+});
 
-// // getElementByClassName();
+// add task function
+function addTask(text) {
+    const frag = document.querySelector('.task-template').content.cloneNode(true);
+    const task = frag.querySelector('.task');
+    const taskList = document.querySelector('.task-list');
+    const taskText = task.querySelector('p');
+    const rmvBtn = task.querySelector('#rmvBtn');
 
-// // returns a list of all tasks
-// const task = document.getElementsByClassName('task');
-// for (let i = 0; i < task.length; i++) {
-//     console.log(task[i]);
-// }
+    const checkFrag = document.querySelector('.checked-template').content.cloneNode(true);
+    const checked = checkFrag.querySelector('.checked');
+    const checkedList = document.querySelector('.checked-list');
+    const checkedText = checked.querySelector('p');
+    const checkedBtn = checked.querySelector('#checkedBtn');
 
-// // getElementByTagName();
+    rmvBtn.addEventListener("click", () => {
+        checkedText.textContent = text;
+        checkedBtn.addEventListener("click", () => {
+            checked.remove()
+            addTask(text);
+        });
+        checkedList.append(checked);
 
-// const divs = document.getElementsByTagName('li')
-// console.log(divs);
+        task.remove();
+    });
 
-// // querySelector()
-// const list = document.querySelector('ul');
-// console.log(list);
+    taskText.textContent = text;
+    taskList.append(task);
 
-// // querySelectorAll()
-// const listItems = document.querySelectorAll('li');
-// console.log(listItems);
-
-
-
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") createTaskMenu();   
-})
-
-function addTask() {
-
-}
-
-function removeTask() {
-
-}
-
-function createTaskMenu() {
-    const fragment = document.querySelector('.popup-template').content.cloneNode(true);
-    const dialog = fragment.querySelector('dialog');
-    const closeBtn = dialog.querySelector('#closeBtn');
-    closeBtn.addEventListener('click', () => {
-        dialog.close();
-        dialog.remove();
-    })
-
-    
-    document.body.append(dialog);
-    console.log(dialog);
-    dialog.showModal();
-
-
+    console.log(document.body);
 }
 
